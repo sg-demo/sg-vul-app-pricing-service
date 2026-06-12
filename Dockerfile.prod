@@ -1,6 +1,6 @@
 # Service: pricing-service
 # Owner: team-growth
-FROM amazoncorretto:21.0.3-al2023 AS build
+FROM amazoncorretto:21.0.5-al2023 AS build
 WORKDIR /src
 COPY . .
 RUN ./mvnw -B -q -DskipTests package
