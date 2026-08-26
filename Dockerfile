@@ -4,7 +4,7 @@ FROM eclipse-temurin:21.0.5_11-jdk-jammy AS build
 WORKDIR /src
 COPY . .
 RUN ./mvnw -B -q -DskipTests package
-FROM eclipse-temurin:21.0.2_13-jre-jammy
+FROM eclipse-temurin:21.0.5_11-jre-jammy
 WORKDIR /opt/app
 COPY --from=build /src/target/pricing-service.jar /opt/app/pricing-service.jar
 USER 10001
